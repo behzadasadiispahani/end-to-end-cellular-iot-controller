@@ -88,12 +88,16 @@ flowchart TD
 • 10× Opto-Isolated Relay Outputs: Two-stage isolation (TLP281 optocoupler driving QA1–QA10 transistors) with SS36 Schottky flyback diodes and milled PCB creepage/clearance slots.
 • 24V line voltage monitoring: Measures line voltage across relay contacts (RLCom5 / RLCom6) via series resistor chains (4 × 560kΩ per leg) and a buffer stage prior to ADC1 sampling.
 
-![PCB Top View](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/AssembledTop.JPG)
-![PCB Bottom View](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/AssembledBottom.JPG)
-![PCB 3D View](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/PcbMainTop.png)
-![SCH MCU](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchMcuPartB.png)
-![SCH WiFi](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchWiFi.png)
-![SCH Sim808](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchSim808.png)
+| Assembled Hardware Prototype | Bottom PCB Assembly (SMD & Isolation) | Altium 3D view |
+| :---: | :---: | :---: |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/AssembledTop.JPG" width="370" alt="Assembled Board in Enclosure"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/AssembledBottom.JPG" width="370" alt="Bottom PCB Assembly"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/PcbMainTop.png" width="370" alt="Altium 3D view">
+| *Main STM32F407 controller & SIM808 mounted in industrial enclosure* | *Opto-isolated relay drivers & Data-Flash layout* | *PCB Designed full part*|
+
+
+|  MCU & Dual Data Flash Schematic | Wi-Fi Daughterboard (ESP-12F) | Cellular & GNSS Subsystem (SIM808) |
+| :---: | :---: | :---: |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchMcuPartB.png" width="370" alt="MCU & Memory Schematic"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchWiFi.png" width="370" alt="Wi-Fi Daughterboard Schematic"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchSim808.png" width="370" alt="SIM808 Subsystem Schematic">
+| *STM32F407ZGT6 core, RTC crystals & dual SPI AT45DB321* | *Pluggable ESP-12F RF module with MCU reset/boot control* | *SIM808 UART level shifters, SIM ESD & 1PPS timing* |
 
 📊 Technical Specifications
 
