@@ -22,64 +22,11 @@ Built for reliable remote switching and monitoring in environments with unstable
 2. **Reliable Cellular/Wi-Fi Uplink (`HTTP / JSON`):** When a cellular GPRS data session is established via the `SIM808` modem, queued packets are serialized into lightweight **JSON payloads** and transmitted over **HTTP** to the `.NET WCF` host service. Only after receiving a confirmed server acknowledgment (`HTTP 200 OK`) does the firmware advance the flash queue pointer and mark the packet as transmitted. (Direct local Wi-Fi, Bluetooth SPP, and SMS channels operate peer-to-peer between the hardware and the Android client.)
 3. **Cloud Brokering (`SQL Server`):** The WCF service persists incoming hardware packets in SQL Server (`DEV_HIS` table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
 
-```mermaid
-flowchart TD
-    subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 + FreeRTOS"]
-        MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
-        
-        subgraph Subsystems_Row1[" "]
-            PWR["Dual MIC29302 LDOs 3.3V & 4.12V + OVP + Power-Fail"]
-            A2D["24V Line Voltage Monitoring - 4x560kOhm + Op-Amp to ADC1"]
-            RTC["Battery-Backed RTC - 16MHz HSE + 32.768kHz LSE + NTP/GPS"]
-        end
+| End-to-End System Architecture & Communication Flows |
+| :---: |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/system-architecture.svg" width="820" alt="End-to-End System Architecture"> |
+| *Bidirectional store-and-forward cellular telemetry (`SIM808 GPRS`) and offline direct local control modes* |
 
-        subgraph Subsystems_Row2[" "]
-            WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + Reset/Boot"]
-            MEM["Dual AT45DB321 SPI DataFlash - Partitioned Queue"]
-            GSM["SIM808 Cellular, GPS & Bluetooth SPP - UART4"]
-        end
-
-        IO["10x TLP281 Opto-Inputs 2500 Vrms & 10x Opto-Isolated Power Relays"]
-
-        PWR --> MCU
-        A2D --> MCU
-        RTC <--> MCU
-        WIFI <--> MCU
-        MEM <--> MCU
-        GSM <--> MCU
-        MCU --> IO
-    end
-
-    subgraph Cloud_Middleware["Cloud Backend - .NET WCF & SQL Server"]
-        WCF["HTTP / JSON RESTful WCF Service"]
-        DB["SQL Server Store-and-Forward Broker - DEV, DEV_DEV, DEV_HIS"]
-        WCF <--> DB
-    end
-
-    subgraph Client_Layer["Mobile Application Operating Modes"]
-        AND_LOC["Local Android Client - Offline Direct Mode: Wi-Fi / BT / SMS"]
-        AND_NET["Remote Android Client - Cloud Connected Mode: HTTP / JSON"]
-    end
-
-    WIFI <-.->|"Direct Local Wi-Fi"| AND_LOC
-    GSM <-.->|"Direct SMS & Bluetooth SPP"| AND_LOC
-    GSM <-->|"GPRS Cellular Internet - HTTP / JSON"| WCF
-    WCF <-->|"Mobile Data or Wi-Fi - HTTP / JSON"| AND_NET
-
-    style Field_Hardware fill:#f0f7ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
-    style Subsystems_Row1 fill:transparent,stroke:none
-    style Subsystems_Row2 fill:transparent,stroke:none
-    style Cloud_Middleware fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#065f46
-    style Client_Layer fill:#f5f3ff,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
-
-    classDef hwNode fill:#ffffff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
-    classDef cloudNode fill:#ffffff,stroke:#059669,stroke-width:1.5px,color:#0f172a
-    classDef appNode fill:#ffffff,stroke:#7c3aed,stroke-width:1.5px,color:#0f172a
-
-    class MCU,PWR,A2D,WIFI,GSM,MEM,IO,RTC hwNode
-    class WCF,DB cloudNode
-    class AND_LOC,AND_NET appNode
-```
 
 🔧 Hardware Engineering & Schematics
 
