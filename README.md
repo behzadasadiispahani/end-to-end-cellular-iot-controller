@@ -82,12 +82,18 @@ flowchart TD
 	• Hardware lifecycle and power-control lines (GSM_PWRKEY, GSM_RESET, GSM_DTR, GSM_RI), GPS_OnePPS timing input, and ESD protection on the SIM interface.
 • Pluggable Wi-Fi Daughterboard (ESP-12F): Modular RF daughterboard connected via USART2 with an antenna keep-out zone, Zener over-voltage protection, and transistor-switched RST and GPIO0 lines enabling MCU-controlled hardware resets and OTA firmware flashing.
 
-
 4. Galvanically Isolated I/O & Voltage Sensing Circuit
 
 • 10× Opto-Isolated Digital Inputs (TLP281): Scaled via resistive dividers (10kΩ / 2.2kΩ) providing 2500 Vrms optical isolation between field wiring and MCU GPIOs.
 • 10× Opto-Isolated Relay Outputs: Two-stage isolation (TLP281 optocoupler driving QA1–QA10 transistors) with SS36 Schottky flyback diodes and milled PCB creepage/clearance slots.
 • 24V line voltage monitoring: Measures line voltage across relay contacts (RLCom5 / RLCom6) via series resistor chains (4 × 560kΩ per leg) and a buffer stage prior to ADC1 sampling.
+
+![PCB Top View](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/AssembledTop.JPG)
+![PCB Bottom View](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/AssembledBottom.JPG)
+![PCB 3D View](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/hardware/PcbMainTop.png)
+![SCH MCU](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchMcuPartB.png)
+![SCH WiFi](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchWiFi.png)
+![SCH Sim808](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchSim808.png)
 
 📊 Technical Specifications
 
@@ -130,6 +136,8 @@ External Interfaces
 
 2. Cloud Middleware (.NET WCF & SQL Server)
 
+![SQL Server](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/SQL%20Server%20Database.png)
+
 • Store-and-Forward Asynchronous Broker: Unified endpoint modeling (DEV table distinguishing hardware vs. mobile clients), many-to-many pairing (DEV_DEV), and delivery-tracked message queuing (DEV_HIS tracking Send Date SD, Delivery Date DD, and Delivery Flag DF).
 
 3. Native Android Client (Java / SQLite)
@@ -137,6 +145,12 @@ External Interfaces
 • Granular Field-Level State Synchronization: Tracks per-subsystem sync timestamps and state flags (SYNCHRONIZE_DEVICE_WAIT_HW, SYNCHRONIZED) in SQLite so only modified settings are transmitted over constrained cellular/SMS links.
 • Page-Aligned Binary Image Transfer: Captures, resizes (144×132 = 19,008 bytes = 36 DataFlash pages), uploads, and retrieves site installation photos directly from the controller's AT45DB321 flash memory in 264-byte chunks.
 • Role-Based Access Control (RBAC): Supports Admin, Manager, Execute, and Monitor roles bound to user phone numbers and device IMEIs.
+
+![Installed Place Info](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/InstalledPlaceInfo.png)
+![NTP Server Config](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/NtpServerConfig.png)
+![Programs Activated](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/ProgramsActivated.png)
+![Server Config](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/ServerConfig.png)
+![WiFi Config](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/WiFiActivation.png)
 
 ⚖️ Engineering Trade-Offs & Current Limitations
 
