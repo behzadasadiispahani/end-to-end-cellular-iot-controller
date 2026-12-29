@@ -1,23 +1,28 @@
-End-to-End Cellular IoT Automation Controller (STM32F407, .NET WCF & Android)
+markdown
+# End-to-End Cellular IoT Automation Controller (STM32F407, .NET WCF & Android)
 
-Intellectual Property & Code Scope Notice:
-This repository showcases the hardware schematics, system architecture, database schema, communication protocols, runtime debug traces, and a small, sanitized subset of source files from a proprietary, commercial-grade IoT automation platform engineered entirely from scratch (June 2020 – 2021).
-To protect commercial intellectual property (IP), the vast majority of the codebase—including the flash partitioning engine, full AT-command state machines, JSON serialization/deserialization core, WCF server implementation, and production Android logic—has been intentionally omitted. The included files represent only a small fraction of the system to demonstrate coding style, low-level driver design, and architectural patterns.
+> **Intellectual Property & Code Scope Notice:**  
+> This repository showcases the hardware schematics, system architecture, database schema, communication protocols, runtime debug traces, and **a small, sanitized subset of source files** from a proprietary, commercial-grade IoT automation platform engineered entirely from scratch (June 2020 – 2021).  
+> **To protect commercial intellectual property (IP), the vast majority of the codebase—including the flash partitioning engine, full AT-command state machines, JSON serialization/deserialization core, WCF server implementation, and production Android logic—has been intentionally omitted.** The included files represent only a small fraction of the system to demonstrate coding style, low-level driver design, and architectural patterns.
 
-📋 Project Overview
+---
 
-An industrial-grade, 10-channel IoT automation and telemetry controller engineered end-to-end—spanning custom multi-board schematic & PCB design, FreeRTOS-based embedded C firmware, a .NET WCF cloud broker with SQL Server persistence, and a multi-user Android client.
-Built for reliable remote switching and monitoring in environments with unstable power or intermittent cellular coverage, the system combines multi-transport communication (GSM/GPRS/GPS, Wi-Fi, and Bluetooth SPP), 2500 Vrms opto-isolated I/O, high-impedance differential voltage sensing, and persistent flash-backed packet queuing.
+## 📋 Project Overview
 
-🏗️ End-to-End Data Flow & System Architecture
+An industrial-grade, 10-channel IoT automation and telemetry controller engineered end-to-end—spanning **custom multi-board schematic & PCB design, FreeRTOS-based embedded C firmware, a .NET WCF cloud broker with SQL Server persistence, and a multi-user Android client**.
 
+Built for reliable remote switching and monitoring in environments with unstable power or intermittent cellular coverage, the system combines **multi-transport communication (GSM/GPRS/GPS, Wi-Fi, and Bluetooth SPP)**, **2500 Vrms opto-isolated I/O**, **high-impedance differential voltage sensing**, and **persistent flash-backed packet queuing**.
 
-Bidirectional Store-and-Forward Telemetry Pipeline
+---
 
-1. Local Persistence First (Zero Data Loss): Monitoring events and I/O state changes are never transmitted directly from volatile RAM. They are first committed to a dedicated persistent queue partition inside the AT45DB321 SPI DataFlash.
-2. Reliable Cellular/Wi-Fi Uplink (HTTP / JSON): When a GPRS or Wi-Fi session is established, queued packets are serialized into lightweight JSON payloads and transmitted over HTTP to the .NET WCF host service. Only after receiving a confirmed server acknowledgment (HTTP 200 OK) does the firmware advance the flash queue pointer and mark the packet as transmitted.
-3. Cloud Brokering (SQL Server): The WCF service persists incoming hardware packets in SQL Server (DEV_HIS table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
+## 🏗️ End-to-End Data Flow & System Architecture
 
+### Bidirectional Store-and-Forward Telemetry Pipeline
+1. **Local Persistence First (Zero Data Loss):** Monitoring events and I/O state changes are never transmitted directly from volatile RAM. They are first committed to a dedicated **persistent queue partition** inside the `AT45DB321` SPI DataFlash.
+2. **Reliable Cellular/Wi-Fi Uplink (`HTTP / JSON`):** When a GPRS or Wi-Fi session is established, queued packets are serialized into lightweight **JSON payloads** and transmitted over **HTTP** to the `.NET WCF` host service. Only after receiving a confirmed server acknowledgment (`HTTP 200 OK`) does the firmware advance the flash queue pointer and mark the packet as transmitted.
+3. **Cloud Brokering (`SQL Server`):** The WCF service persists incoming hardware packets in SQL Server (`DEV_HIS` table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
+
+```mermaid
 flowchart TD
     subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 and FreeRTOS"]
         MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
@@ -52,7 +57,7 @@ flowchart TD
     GSM <-->|"GPRS HTTP / SMS Fallback"| WCF
     AND <-->|"HTTP / JSON"| WCF
     AND <-.->|"Direct Local Control & Provisioning"| GSM
-
+Use code with caution.
 
 🔧 Hardware Engineering & Schematics
 
@@ -140,15 +145,3 @@ To maintain full technical transparency regarding the current prototype revision
 • MicroSD Interface: While the PCB includes a physical MicroSD slot footprint, all non-volatile storage in the current firmware revision is implemented exclusively on the dual AT45DB321 SPI DataFlash chips.
 
 📂 Repository Structure
-├── docs/
-│   ├── schematics/                   # MCU, Power/OVP, SIM808, Wi-Fi Daughterboard, Isolated I/O & AFE
-│   ├── architecture/                 # SQL Server Store-and-Forward schema & system diagrams
-│   ├── hardware/                     # Redacted photos of assembled PCB & industrial enclosure
-│   └── logs/                         # Sanitized runtime UART debug & HTTP/NTP traces
-├── firmware-samples/                 # Selected sanitized C/FreeRTOS snippets (subset of full codebase)
-│   ├── rtos/                         # FreeRTOS task scheduling & IWDG supervision
-│   ├── drivers/                      # Low-level AT45DB321 SPI driver & SIM808 AT interface
-│   └── control/                      # Bit-packed RTC scheduler & isolated GPIO state logic
-└── android-samples/                  # Selected sanitized Android snippets (subset of full codebase)
-    ├── db/                           # Field-level sync SQLite model & hex protocol definitions
-    └── ui-adapters/                  # Multi-device management, RBAC & chunked image transfer UI
