@@ -139,6 +139,7 @@ External Interfaces
 • Hardware-Enforced Bluetooth Security: Validates incoming Bluetooth SPP pairing/connection requests against user MAC addresses and RBAC flags stored in DataFlash before accepting RF sessions.
 
 2. Cloud Middleware (.NET WCF & SQL Server)
+
 | Cloud Broker Relational Database Schema (SQL Server) |
 | :---: |
 | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/SQL%20Server%20Database.png"> |
