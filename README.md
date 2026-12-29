@@ -23,16 +23,19 @@ Built for reliable remote switching and monitoring in environments with unstable
 3. **Cloud Brokering (`SQL Server`):** The WCF service persists incoming hardware packets in SQL Server (`DEV_HIS` table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
 
 ```mermaid 
+<div align="center">
+
+```mermaid
 flowchart TD
-    subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 and FreeRTOS"]
-        MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
-        PWR["Dual MIC29302 LDOs 3.3V and 4.12V + Active OVP + 24V Power-Fail Detect"]
-        A2D["24V Line Voltage Monitoring - 4x560kOhm + Op-Amp to ADC1"]
-        WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + MCU Reset and Boot Control"]
-        GSM["SIM808 Cellular, GPS and Bluetooth SPP - Level-Shifted UART4"]
-        MEM["Dual AT45DB321 SPI DataFlash - Partitioned Storage and Outbound Queue"]
-        IO["10x TLP281 Opto-Inputs 2500 Vrms and 10x Opto-Isolated Power Relays"]
-        RTC["Battery-Backed RTC - 16MHz HSE + 32.768kHz LSE + NTP and GPS Sync"]
+    subgraph Field_Hardware["Custom Hardware Platform (STM32F407ZGT6 + FreeRTOS)"]
+        MCU["STM32F407ZGT6 MCU (ARM Cortex-M4 @ 168 MHz)"]
+        PWR["Dual MIC29302 LDOs (3.3V & 4.12V) + Active OVP + 24V Power-Fail Detect"]
+        A2D["24V Line Voltage Monitoring (4x560kOhm + Op-Amp to ADC1)"]
+        WIFI["ESP-12F Wi-Fi Daughterboard (USART2 + MCU Reset/Boot Control)"]
+        GSM["SIM808 Cellular, GPS & Bluetooth SPP (Level-Shifted UART4)"]
+        MEM["Dual AT45DB321 SPI DataFlash (Partitioned Storage & Outbound Queue)"]
+        IO["10x TLP281 Opto-Inputs (2500 Vrms) & 10x Opto-Isolated Power Relays"]
+        RTC["Battery-Backed RTC (16MHz HSE + 32.768kHz LSE + NTP/GPS Sync)"]
 
         PWR --> MCU
         A2D --> MCU
@@ -43,21 +46,34 @@ flowchart TD
         RTC <--> MCU
     end
 
-    subgraph Cloud_Middleware["Cloud Backend - .NET WCF and SQL Server"]
-        WCF["HTTP and JSON RESTful WCF Service"]
-        DB["SQL Server Store-and-Forward Broker - DEV, DEV_DEV, DEV_HIS"]
+    subgraph Cloud_Middleware["Cloud Backend (.NET WCF & SQL Server)"]
+        WCF["HTTP / JSON RESTful WCF Service"]
+        DB["SQL Server Store-and-Forward Broker (DEV, DEV_DEV, DEV_HIS)"]
         WCF <--> DB
     end
 
-    subgraph Client_Layer["              Mobile Application Operating Modes              "]
-        AND_LOC["    Local Android Client - Offline Direct Control Mode    "]
-        AND_NET["    Remote Android Client - Cloud Connected Mode    "]
+    subgraph Client_Layer["Mobile Application Operating Modes"]
+        direction LR
+        AND_LOC["Local Android Client<br/>(Offline Direct Mode: Wi-Fi / BT / SMS)"]
+        AND_NET["Remote Android Client<br/>(Cloud Connected Mode: HTTP / JSON)"]
     end
 
-    WIFI <-.->|"Direct Local Wi-Fi Connection"| AND_LOC
-    GSM <-.->|"Direct SMS Fallback & Bluetooth SPP"| AND_LOC
-    GSM <-->|"GPRS Cellular Internet - HTTP / JSON"| WCF
-    WCF <-->|"Mobile Data or Wi-Fi Internet - HTTP / JSON"| AND_NET
+    WIFI <-.->|"Direct Local Wi-Fi"| AND_LOC
+    GSM <-.->|"Direct SMS & Bluetooth SPP"| AND_LOC
+    GSM <-->|"GPRS Cellular Internet (HTTP / JSON)"| WCF
+    WCF <-->|"Mobile Data or Wi-Fi (HTTP / JSON)"| AND_NET
+
+    style Field_Hardware fill:#f0f7ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    style Cloud_Middleware fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#065f46
+    style Client_Layer fill:#f5f3ff,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
+
+    classDef hwNode fill:#ffffff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef cloudNode fill:#ffffff,stroke:#059669,stroke-width:1.5px,color:#0f172a
+    classDef appNode fill:#ffffff,stroke:#7c3aed,stroke-width:1.5px,color:#0f172a
+
+    class MCU,PWR,A2D,WIFI,GSM,MEM,IO,RTC hwNode
+    class WCF,DB cloudNode
+    class AND_LOC,AND_NET appNode
 ```
 
 🔧 Hardware Engineering & Schematics
