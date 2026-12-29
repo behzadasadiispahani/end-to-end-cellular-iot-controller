@@ -22,7 +22,7 @@ Built for reliable remote switching and monitoring in environments with unstable
 2. **Reliable Cellular/Wi-Fi Uplink (`HTTP / JSON`):** When a GPRS or Wi-Fi session is established, queued packets are serialized into lightweight **JSON payloads** and transmitted over **HTTP** to the `.NET WCF` host service. Only after receiving a confirmed server acknowledgment (`HTTP 200 OK`) does the firmware advance the flash queue pointer and mark the packet as transmitted.
 3. **Cloud Brokering (`SQL Server`):** The WCF service persists incoming hardware packets in SQL Server (`DEV_HIS` table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
 
-```mermaid
+```
 flowchart TD
     subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 and FreeRTOS"]
         MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
@@ -57,7 +57,7 @@ flowchart TD
     GSM <-->|"GPRS HTTP / SMS Fallback"| WCF
     AND <-->|"HTTP / JSON"| WCF
     AND <-.->|"Direct Local Control & Provisioning"| GSM
-Use code with caution.
+```
 
 🔧 Hardware Engineering & Schematics
 
