@@ -11,7 +11,7 @@
 
 An industrial-grade, 10-channel IoT automation and telemetry controller engineered end-to-end—spanning **custom multi-board schematic & PCB design, FreeRTOS-based embedded C firmware, a .NET WCF cloud broker with SQL Server persistence, and a multi-user Android client**.
 
-Built for reliable remote switching and monitoring in environments with unstable power or intermittent cellular coverage, the system combines **multi-transport communication (GSM/GPRS/GPS, Wi-Fi, and Bluetooth SPP)**, **2500 Vrms opto-isolated I/O**, **24V line voltage monitoring (ADC) level monitoring**, and **persistent flash-backed packet queuing**.
+Built for reliable remote switching and monitoring in environments with unstable power or intermittent cellular coverage, the system combines **multi-transport communication (GSM/GPRS/GPS, Wi-Fi, and Bluetooth SPP)**, **2500 Vrms opto-isolated I/O**, **24V line voltage monitoring**, and **persistent flash-backed packet queuing**.
 
 ---
 
@@ -27,7 +27,7 @@ flowchart TD
     subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 and FreeRTOS"]
         MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
         PWR["Dual MIC29302 LDOs 3.3V and 4.12V + Active OVP + 24V Power-Fail Detect"]
-        A2D["High-Impedance Voltage Sensing - 4x560kOhm + Op-Amp to ADC1"]
+        A2D["24V line voltage monitoring - 4x560kOhm + Op-Amp to ADC1"]
         WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + MCU Reset and Boot Control"]
         GSM["SIM808 Cellular, GPS and Bluetooth SPP - Level-Shifted UART4"]
         MEM["Dual AT45DB321 SPI DataFlash - Partitioned Storage and Outbound Queue"]
@@ -87,7 +87,7 @@ flowchart TD
 
 • 10× Opto-Isolated Digital Inputs (TLP281): Scaled via resistive dividers (10kΩ / 2.2kΩ) providing 2500 Vrms optical isolation between field wiring and MCU GPIOs.
 • 10× Opto-Isolated Relay Outputs: Two-stage isolation (TLP281 optocoupler driving QA1–QA10 transistors) with SS36 Schottky flyback diodes and milled PCB creepage/clearance slots.
-• High-Impedance Voltage Sensing: Measures line voltage across relay contacts (RLCom5 / RLCom6) via matched series resistor chains (4 × 560kΩ per leg) fed into an operational amplifier differential stage (UOA) and RC anti-aliasing filter prior to ADC1 sampling.
+• 24V line voltage monitoring: Measures line voltage across relay contacts (RLCom5 / RLCom6) via matched series resistor chains (4 × 560kΩ per leg) fed into an operational amplifier differential stage (UOA) and RC anti-aliasing filter prior to ADC1 sampling.
 
 📊 Technical Specifications
 
@@ -102,7 +102,7 @@ Digital Inputs
 Relay Outputs
 	5 to 10 channels (NO / COM / NC), rated up to 10A @ 240VAC / 15A @ 125VAC / 10A @ 24VDC, max switching 32 Hz
 Voltage Sensing
-	High-impedance voltage sensing (24V industrial range)
+	24V line voltage monitoring
 Cellular & GNSS
 	Quad-band GSM/GPRS (850/900/1800/1900 MHz, Class 12/10, 85 kbps) + GPS (< 2.5m accuracy, 1PPS)
 Local Wireless
@@ -175,7 +175,7 @@ To maintain full technical transparency regarding the current prototype revision
 
 • 10× Opto-Isolated Digital Inputs (TLP281): Scaled via resistive dividers (10kΩ / 2.2kΩ) providing 2500 Vrms optical isolation between field wiring and MCU GPIOs.
 • 10× Opto-Isolated Relay Outputs: Two-stage isolation (TLP281 optocoupler driving QA1–QA10 transistors) with SS36 Schottky flyback diodes and milled PCB creepage/clearance slots.
-• High-Impedance Voltage Sensing Circuit: Measures line voltage across relay contacts (RLCom5 / RLCom6) via matched series resistor chains (4 × 560kΩ per leg) fed into an operational amplifier differential stage (UOA) and RC anti-aliasing filter prior to ADC1 sampling.
+• 24V line voltage monitoring: Measures line voltage across relay contacts (RLCom5 / RLCom6) via matched series resistor chains (4 × 560kΩ per leg) fed into an operational amplifier differential stage (UOA) and RC anti-aliasing filter prior to ADC1 sampling.
 
 📊 Technical Specifications
 
@@ -190,7 +190,7 @@ Digital Inputs
 Relay Outputs
 	5 to 10 channels (NO / COM / NC), rated up to 10A @ 240VAC / 15A @ 125VAC / 10A @ 24VDC, max switching 32 Hz
 Voltage Sensing
-	High-impedance voltage sensing (24V industrial range)
+	24V line voltage monitoring
 Cellular & GNSS
 	Quad-band GSM/GPRS (850/900/1800/1900 MHz, Class 12/10, 85 kbps) + GPS (< 2.5m accuracy, 1PPS)
 Local Wireless
