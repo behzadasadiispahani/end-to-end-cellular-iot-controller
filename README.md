@@ -1,4 +1,4 @@
-markdown
+
 # End-to-End Cellular IoT Automation Controller (STM32F407, .NET WCF & Android)
 
 > **Intellectual Property & Code Scope Notice:**  
