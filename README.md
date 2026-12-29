@@ -142,7 +142,7 @@ External Interfaces
 
 | Cloud Broker Relational Database Schema (SQL Server) |
 | :---: |
-| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/SQL%20Server%20Database.png"> |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/SQL%20Server%20Database.png" width="500" alt="SQL Server Store-and-Forward Database Schema"> |
 | *Unified endpoint modeling (`DEV`), device-client pairing (`DEV_DEV`), and delivery-tracked message queue (`DEV_HIS`)* |
 
 • Store-and-Forward Asynchronous Broker: Unified endpoint modeling (DEV table distinguishing hardware vs. mobile clients), many-to-many pairing (DEV_DEV), and delivery-tracked message queuing (DEV_HIS tracking Send Date SD, Delivery Date DD, and Delivery Flag DF).
