@@ -246,7 +246,7 @@ To maintain full technical transparency regarding the current prototype revision
 │   ├── drivers/                      # Low-level AT45DB321 SPI driver & SIM808 AT interface
 │   └── control/                      # Bit-packed RTC scheduler & isolated GPIO state logic
 └── android-samples/                  # Selected sanitized Android snippets (subset of full codebase)
-    ├── db/                           # Field-level sync SQLite model & hex protocol definitions
+    ├── java/                         # Field-level sync SQLite model & hex protocol definitions
     └── ui-adapters/                  # Multi-device management, RBAC & chunked image transfer UI
 ```
 
