@@ -24,7 +24,7 @@ Built for reliable remote switching and monitoring in environments with unstable
 
 | End-to-End System Architecture & Communication Flows |
 | :---: |
-| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/system-architecture.svg" width="820" alt="End-to-End System Architecture"> |
+| <img src="docs/architecture/system-architecture.svg" width="820" alt="End-to-End System Architecture"> |
 | *Bidirectional store-and-forward cellular telemetry (`SIM808 GPRS`) and offline direct local control modes* |
 
 
