@@ -240,6 +240,7 @@ To maintain full technical transparency regarding the current prototype revision
 │   ├── schematics/                   # MCU, Power/OVP, SIM808, Wi-Fi Daughterboard, Isolated I/O & AFE
 │   ├── architecture/                 # SQL Server Store-and-Forward schema & system diagrams
 │   ├── hardware/                     # Redacted photos of assembled PCB & industrial enclosure
+│   ├── android-ui/                   # Sanitized screenshots of mobile dashboard, scheduler & RBAC
 │   └── logs/                         # Sanitized runtime UART debug & HTTP/NTP traces
 ├── firmware-samples/                 # Selected sanitized C/FreeRTOS snippets (subset of full codebase)
 │   ├── rtos/                         # FreeRTOS task scheduling & IWDG supervision
