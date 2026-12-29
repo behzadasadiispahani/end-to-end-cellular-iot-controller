@@ -1,4 +1,3 @@
-
 End-to-End Cellular IoT Automation Controller (STM32F407, .NET WCF & Android)
 
 Intellectual Property & Code Scope Notice:
@@ -19,16 +18,16 @@ Bidirectional Store-and-Forward Telemetry Pipeline
 2. Reliable Cellular/Wi-Fi Uplink (HTTP / JSON): When a GPRS or Wi-Fi session is established, queued packets are serialized into lightweight JSON payloads and transmitted over HTTP to the .NET WCF host service. Only after receiving a confirmed server acknowledgment (HTTP 200 OK) does the firmware advance the flash queue pointer and mark the packet as transmitted.
 3. Cloud Brokering (SQL Server): The WCF service persists incoming hardware packets in SQL Server (DEV_HIS table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
 
-graph TD
-    subgraph Field_Hardware ["Custom Hardware Platform (STM32F407ZGT6 + FreeRTOS)"]
-        MCU["STM32F407ZGT6 MCU (ARM Cortex-M4 @ 168 MHz)"]
-        PWR["Dual MIC29302 LDOs (3.3V & 4.12V) + Active OVP + 24V Power-Fail Detect"]
-        AFE["Differential Voltage Sensing AFE (4×560kΩ + Op-Amp -> ADC1)"]
-        WIFI["ESP-12F Wi-Fi Daughterboard (USART2 + MCU Reset/Boot Control)"]
-        GSM["SIM808 Cellular, GPS & Bluetooth SPP (2.8V-3.3V Level-Shifted UART4)"]
-        MEM["Dual AT45DB321 SPI DataFlash (Custom Partitioned Storage & Outbound Queue)"]
-        IO["10× TLP281 Opto-Inputs (2500 Vrms) & 10× Opto-Isolated Power Relays"]
-        RTC["Battery-Backed RTC (16MHz HSE + 32.768kHz LSE + NTP/GPS Sync)"]
+flowchart TD
+    subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 and FreeRTOS"]
+        MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
+        PWR["Dual MIC29302 LDOs 3.3V and 4.12V + Active OVP + 24V Power-Fail Detect"]
+        AFE["Differential Voltage Sensing AFE - 4x560kOhm + Op-Amp to ADC1"]
+        WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + MCU Reset and Boot Control"]
+        GSM["SIM808 Cellular, GPS and Bluetooth SPP - Level-Shifted UART4"]
+        MEM["Dual AT45DB321 SPI DataFlash - Partitioned Storage and Outbound Queue"]
+        IO["10x TLP281 Opto-Inputs 2500 Vrms and 10x Opto-Isolated Power Relays"]
+        RTC["Battery-Backed RTC - 16MHz HSE + 32.768kHz LSE + NTP and GPS Sync"]
 
         PWR --> MCU
         AFE --> MCU
@@ -39,22 +38,22 @@ graph TD
         RTC <--> MCU
     end
 
-    subgraph Cloud_Middleware ["Cloud Backend (.NET WCF + SQL Server)"]
-        WCF["HTTP/JSON RESTful WCF Service"]
-        DB["SQL Server Store-and-Forward Broker (DEV / DEV_DEV / DEV_HIS)"]
+    subgraph Cloud_Middleware["Cloud Backend - .NET WCF and SQL Server"]
+        WCF["HTTP and JSON RESTful WCF Service"]
+        DB["SQL Server Store-and-Forward Broker - DEV, DEV_DEV, DEV_HIS"]
         WCF <--> DB
     end
 
-    subgraph Client_Layer ["Mobile Application"]
-        AND["Native Android Client (Field-Level Sync & RBAC)"]
+    subgraph Client_Layer["Mobile Application"]
+        AND["Native Android Client - Field-Level Sync and RBAC"]
     end
 
-    WIFI <-->|HTTP / JSON| WCF
-    GSM <-->|GPRS HTTP / SMS Fallback| WCF
-    AND <-->|HTTP / JSON| WCF
-    AND <-.->|Direct Local Control & Provisioning| GSM
+    WIFI <-->|"HTTP / JSON"| WCF
+    GSM <-->|"GPRS HTTP / SMS Fallback"| WCF
+    AND <-->|"HTTP / JSON"| WCF
+    AND <-.->|"Direct Local Control & Provisioning"| GSM
 
-    
+
 🔧 Hardware Engineering & Schematics
 
 
@@ -77,7 +76,6 @@ graph TD
 	• Custom discrete BJT bidirectional level shifters translating between SIM808's 2.8V (VDD_EXT) logic and STM32's 3.3V UART4.
 	• Hardware lifecycle and power-control lines (GSM_PWRKEY, GSM_RESET, GSM_DTR, GSM_RI), GPS_OnePPS timing input, and ESD protection on the SIM interface.
 • Pluggable Wi-Fi Daughterboard (ESP-12F): Modular RF daughterboard connected via USART2 with an antenna keep-out zone, Zener over-voltage protection, and transistor-switched RST and GPIO0 lines enabling MCU-controlled hardware resets and OTA firmware flashing.
-
 
 
 4. Galvanically Isolated I/O & Differential Voltage Sensing
@@ -135,7 +133,6 @@ External Interfaces
 • Page-Aligned Binary Image Transfer: Captures, resizes (144×132 = 19,008 bytes = 36 DataFlash pages), uploads, and retrieves site installation photos directly from the controller's AT45DB321 flash memory in 264-byte chunks.
 • Role-Based Access Control (RBAC): Supports Admin, Manager, Execute, and Monitor roles bound to user phone numbers and device IMEIs.
 
-
 ⚖️ Engineering Trade-Offs & Current Limitations
 
 To maintain full technical transparency regarding the current prototype revision:
@@ -143,7 +140,6 @@ To maintain full technical transparency regarding the current prototype revision
 • MicroSD Interface: While the PCB includes a physical MicroSD slot footprint, all non-volatile storage in the current firmware revision is implemented exclusively on the dual AT45DB321 SPI DataFlash chips.
 
 📂 Repository Structure
-
 ├── docs/
 │   ├── schematics/                   # MCU, Power/OVP, SIM808, Wi-Fi Daughterboard, Isolated I/O & AFE
 │   ├── architecture/                 # SQL Server Store-and-Forward schema & system diagrams
