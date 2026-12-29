@@ -83,11 +83,11 @@ flowchart TD
 • Pluggable Wi-Fi Daughterboard (ESP-12F): Modular RF daughterboard connected via USART2 with an antenna keep-out zone, Zener over-voltage protection, and transistor-switched RST and GPIO0 lines enabling MCU-controlled hardware resets and OTA firmware flashing.
 
 
-4. Galvanically Isolated I/O & High-Impedance Voltage Sensing Circuit
+4. Galvanically Isolated I/O & Voltage Sensing Circuit
 
 • 10× Opto-Isolated Digital Inputs (TLP281): Scaled via resistive dividers (10kΩ / 2.2kΩ) providing 2500 Vrms optical isolation between field wiring and MCU GPIOs.
 • 10× Opto-Isolated Relay Outputs: Two-stage isolation (TLP281 optocoupler driving QA1–QA10 transistors) with SS36 Schottky flyback diodes and milled PCB creepage/clearance slots.
-• 24V line voltage monitoring: Measures line voltage across relay contacts (RLCom5 / RLCom6) via matched series resistor chains (4 × 560kΩ per leg) fed into an operational amplifier differential stage (UOA) and RC anti-aliasing filter prior to ADC1 sampling.
+• 24V line voltage monitoring: Measures line voltage across relay contacts (RLCom5 / RLCom6) via series resistor chains (4 × 560kΩ per leg) and a buffer stage prior to ADC1 sampling.
 
 📊 Technical Specifications
 
