@@ -49,14 +49,15 @@ flowchart TD
         WCF <--> DB
     end
 
-    subgraph Client_Layer["Mobile Application"]
-        AND["Native Android Client - Field-Level Sync and RBAC"]
+    subgraph Client_Layer["Mobile Application Modes"]
+        AND_NET["Remote Android Client - Cloud Connected Mode"]
+        AND_LOC["Local Android Client - Offline Direct Mode"]
     end
 
     GSM <-->|"GPRS Cellular Internet - HTTP / JSON"| WCF
-    AND <-->|"Mobile Data or Wi-Fi Internet - HTTP / JSON"| WCF
-    GSM <-.->|"Direct SMS Fallback & Bluetooth SPP"| AND
-    WIFI <-.->|"Direct Local Wi-Fi Connection"| AND
+    AND_NET <-->|"Mobile Data or Wi-Fi Internet - HTTP / JSON"| WCF
+    GSM <-.->|"Direct SMS Fallback & Bluetooth SPP"| AND_LOC
+    WIFI <-.->|"Direct Local Wi-Fi Connection"| AND_LOC
 ```
 
 🔧 Hardware Engineering & Schematics
