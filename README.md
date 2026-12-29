@@ -235,7 +235,7 @@ To maintain full technical transparency regarding the current prototype revision
 📂 Repository Structure
 
 
-```mermaid 
+``` 
 ├── docs/
 │   ├── schematics/                   # MCU, Power/OVP, SIM808, Wi-Fi Daughterboard, Isolated I/O & AFE
 │   ├── architecture/                 # SQL Server Store-and-Forward schema & system diagrams
