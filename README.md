@@ -139,8 +139,10 @@ External Interfaces
 • Hardware-Enforced Bluetooth Security: Validates incoming Bluetooth SPP pairing/connection requests against user MAC addresses and RBAC flags stored in DataFlash before accepting RF sessions.
 
 2. Cloud Middleware (.NET WCF & SQL Server)
-
-![SQL Server](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/SQL%20Server%20Database.png)
+| Cloud Broker Relational Database Schema (SQL Server) |
+| :---: |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/architecture/SQL%20Server%20Database.png"> |
+| *Unified endpoint modeling (`DEV`), device-client pairing (`DEV_DEV`), and delivery-tracked message queue (`DEV_HIS`)* |
 
 • Store-and-Forward Asynchronous Broker: Unified endpoint modeling (DEV table distinguishing hardware vs. mobile clients), many-to-many pairing (DEV_DEV), and delivery-tracked message queuing (DEV_HIS tracking Send Date SD, Delivery Date DD, and Delivery Flag DF).
 
@@ -150,11 +152,16 @@ External Interfaces
 • Page-Aligned Binary Image Transfer: Captures, resizes (144×132 = 19,008 bytes = 36 DataFlash pages), uploads, and retrieves site installation photos directly from the controller's AT45DB321 flash memory in 264-byte chunks.
 • Role-Based Access Control (RBAC): Supports Admin, Manager, Execute, and Monitor roles bound to user phone numbers and device IMEIs.
 
-![Installed Place Info](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/InstalledPlaceInfo.png)
-![NTP Server Config](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/NtpServerConfig.png)
-![Programs Activated](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/ProgramsActivated.png)
-![Server Config](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/ServerConfig.png)
-![WiFi Config](https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/WiFiActivation.png)
+| Site Provisioning & On-Device Photo | Output Automation Programs | Cloud & Telemetry Server Config |
+| :---: | :---: | :---: |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/InstalledPlaceInfo.png" width="240" alt="Installed Place Info"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/ProgramsActivated.png" width="240" alt="Programs Activated"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/ServerConfig.png" width="240" alt="Server Config"> |
+| *Site metadata & 36-page flash photo storage* | *Manual, 31-day calendar & sensor-interlock modes* | *Dual hardware/client URL, port & polling intervals* |
+
+| Remote Wi-Fi Provisioning | NTP & GPS Time Synchronization |
+| :---: | :---: |
+| <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/WiFiActivation.png" width="240" alt="WiFi Config"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/android-ui/NtpServerConfig.png" width="240" alt="NTP Server Config"> |
+| *OTA configuration of ESP-12F SSID & credentials* | *Remote NTP server, timezone offset & GPS clock sync* |
+
 
 ⚖️ Engineering Trade-Offs & Current Limitations
 
