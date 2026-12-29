@@ -19,7 +19,7 @@ Built for reliable remote switching and monitoring in environments with unstable
 
 ### Bidirectional Store-and-Forward Telemetry Pipeline
 1. **Local Persistence First (Zero Data Loss):** Monitoring events and I/O state changes are never transmitted directly from volatile RAM. They are first committed to a dedicated **persistent queue partition** inside the `AT45DB321` SPI DataFlash.
-2. **Reliable Cellular/Wi-Fi Uplink (`HTTP / JSON`):** When a GPRS or Wi-Fi session is established, queued packets are serialized into lightweight **JSON payloads** and transmitted over **HTTP** to the `.NET WCF` host service. Only after receiving a confirmed server acknowledgment (`HTTP 200 OK`) does the firmware advance the flash queue pointer and mark the packet as transmitted.
+2. **Reliable Cellular/Wi-Fi Uplink (`HTTP / JSON`):** When a cellular GPRS data session is established via the `SIM808` modem, queued packets are serialized into lightweight **JSON payloads** and transmitted over **HTTP** to the `.NET WCF` host service. Only after receiving a confirmed server acknowledgment (`HTTP 200 OK`) does the firmware advance the flash queue pointer and mark the packet as transmitted. (Direct local Wi-Fi, Bluetooth SPP, and SMS channels operate peer-to-peer between the hardware and the Android client.)
 3. **Cloud Brokering (`SQL Server`):** The WCF service persists incoming hardware packets in SQL Server (`DEV_HIS` table) and holds them until an authorized Android client connects to fetch pending updates. Conversely, commands issued by the Android app are queued on the server and pulled by the hardware during its next connection window.
 
 ```mermaid 
@@ -27,7 +27,7 @@ flowchart TD
     subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 and FreeRTOS"]
         MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
         PWR["Dual MIC29302 LDOs 3.3V and 4.12V + Active OVP + 24V Power-Fail Detect"]
-        A2D["24V line voltage monitoring - 4x560kOhm + Op-Amp to ADC1"]
+        A2D["24V Line Voltage Monitoring - 4x560kOhm + Op-Amp to ADC1"]
         WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + MCU Reset and Boot Control"]
         GSM["SIM808 Cellular, GPS and Bluetooth SPP - Level-Shifted UART4"]
         MEM["Dual AT45DB321 SPI DataFlash - Partitioned Storage and Outbound Queue"]
@@ -53,10 +53,10 @@ flowchart TD
         AND["Native Android Client - Field-Level Sync and RBAC"]
     end
 
-    WIFI <-->|"HTTP / JSON"| WCF
-    GSM <-->|"GPRS HTTP / SMS Fallback"| WCF
-    AND <-->|"HTTP / JSON"| WCF
-    AND <-.->|"Direct Local Control & Provisioning"| GSM
+    GSM <-->|"GPRS Cellular Internet - HTTP / JSON"| WCF
+    AND <-->|"Mobile Data or Wi-Fi Internet - HTTP / JSON"| WCF
+    GSM <-.->|"Direct SMS Fallback & Bluetooth SPP"| AND
+    WIFI <-.->|"Direct Local Wi-Fi Connection"| AND
 ```
 
 🔧 Hardware Engineering & Schematics
@@ -169,6 +169,8 @@ External Interfaces
 To maintain full technical transparency regarding the current prototype revision:
 • Power Management & Low-Power Modes: Hardware provisions for battery telemetry (AT+CBC) and modem sleep control (GSM_DTR) are wired and monitored in firmware; however, aggressive MCU/modem deep-sleep duty cycling is not yet implemented in production firmware. The controller currently remains active to prioritize immediate command responsiveness and continuous polling, with full low-power sleep scheduling planned for the next firmware revision.
 • MicroSD Interface: While the PCB includes a physical MicroSD slot footprint, all non-volatile storage in the current firmware revision is implemented exclusively on the dual AT45DB321 SPI DataFlash chips.
+* **Local Wi-Fi & Bluetooth SPP Maturity:** While the hardware interfaces (`ESP-12F` daughterboard and `SIM808` Bluetooth SPP) and core pairing/transport routines are wired and functional at a prototype level, direct local Wi-Fi and Bluetooth communication channels are currently in an **experimental/partial implementation stage** and require further stabilization before production deployment (primary production telemetry relies on the `SIM808` GPRS HTTP/JSON and SMS channels).
+
 
 📂 Repository Structure
 
