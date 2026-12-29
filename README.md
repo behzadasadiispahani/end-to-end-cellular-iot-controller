@@ -26,21 +26,28 @@ Built for reliable remote switching and monitoring in environments with unstable
 flowchart TD
     subgraph Field_Hardware["Custom Hardware Platform - STM32F407ZGT6 + FreeRTOS"]
         MCU["STM32F407ZGT6 MCU - ARM Cortex-M4 at 168 MHz"]
-        PWR["Dual MIC29302 LDOs 3.3V and 4.12V + Active OVP + 24V Power-Fail Detect"]
-        A2D["24V Line Voltage Monitoring - 4x560kOhm + Op-Amp to ADC1"]
-        WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + MCU Reset/Boot Control"]
-        GSM["SIM808 Cellular, GPS and Bluetooth SPP - Level-Shifted UART4"]
-        MEM["Dual AT45DB321 SPI DataFlash - Partitioned Storage & Outbound Queue"]
+        
+        subgraph Subsystems_Row1[" "]
+            PWR["Dual MIC29302 LDOs 3.3V & 4.12V + OVP + Power-Fail"]
+            A2D["24V Line Voltage Monitoring - 4x560kOhm + Op-Amp to ADC1"]
+            RTC["Battery-Backed RTC - 16MHz HSE + 32.768kHz LSE + NTP/GPS"]
+        end
+
+        subgraph Subsystems_Row2[" "]
+            WIFI["ESP-12F Wi-Fi Daughterboard - USART2 + Reset/Boot"]
+            MEM["Dual AT45DB321 SPI DataFlash - Partitioned Queue"]
+            GSM["SIM808 Cellular, GPS & Bluetooth SPP - UART4"]
+        end
+
         IO["10x TLP281 Opto-Inputs 2500 Vrms & 10x Opto-Isolated Power Relays"]
-        RTC["Battery-Backed RTC - 16MHz HSE + 32.768kHz LSE + NTP/GPS Sync"]
 
         PWR --> MCU
         A2D --> MCU
-        WIFI <--> MCU
-        GSM <--> MCU
-        MEM <--> MCU
-        MCU --> IO
         RTC <--> MCU
+        WIFI <--> MCU
+        MEM <--> MCU
+        GSM <--> MCU
+        MCU --> IO
     end
 
     subgraph Cloud_Middleware["Cloud Backend - .NET WCF & SQL Server"]
@@ -60,6 +67,8 @@ flowchart TD
     WCF <-->|"Mobile Data or Wi-Fi - HTTP / JSON"| AND_NET
 
     style Field_Hardware fill:#f0f7ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    style Subsystems_Row1 fill:transparent,stroke:none
+    style Subsystems_Row2 fill:transparent,stroke:none
     style Cloud_Middleware fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#065f46
     style Client_Layer fill:#f5f3ff,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
 
