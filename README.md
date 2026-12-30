@@ -28,7 +28,7 @@ Built for reliable remote switching and monitoring in environments with unstable
 | *Bidirectional store-and-forward cellular telemetry (`SIM808 GPRS`) and offline direct local control modes* |
 
 
-🔧 Hardware Engineering & Schematics
+## 🔧 Hardware Engineering & Schematics
 
 
 1. Core MCU & Dual-Bus Non-Volatile DataFlash
@@ -68,7 +68,7 @@ Built for reliable remote switching and monitoring in environments with unstable
 | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchMcuPartB.png" width="370" alt="MCU & Memory Schematic"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchWiFi.png" width="370" alt="Wi-Fi Daughterboard Schematic"> | <img src="https://github.com/behzadasadiispahani/end-to-end-cellular-iot-controller/blob/main/docs/schematics/SchSim808.png" width="370" alt="SIM808 Subsystem Schematic">
 | *STM32F407ZGT6 core, RTC crystals & dual SPI AT45DB321* | *Pluggable ESP-12F RF module with MCU reset/boot control* | *SIM808 UART level shifters, SIM ESD & 1PPS timing* |
 
-📊 Technical Specifications
+## 📊 Technical Specifications
 
 
 Parameter	Specification
@@ -94,7 +94,7 @@ External Interfaces
 	DB9 industrial I/O connector, screw terminals, SMA GSM/GPS antenna ports
 
 
-💻 Software Architecture Highlights
+## 💻 Software Architecture Highlights
 
 
 1. Embedded Firmware (C / FreeRTOS / STM32 HAL)
@@ -133,7 +133,7 @@ External Interfaces
 | *OTA configuration of ESP-12F SSID & credentials* | *Remote NTP server, timezone offset & GPS clock sync* |
 
 
-⚖️ Engineering Trade-Offs & Current Limitations
+## ⚖️ Engineering Trade-Offs & Current Limitations
 
 To maintain full technical transparency regarding the current prototype revision:
 • Power Management & Low-Power Modes: Hardware provisions for battery telemetry (AT+CBC) and modem sleep control (GSM_DTR) are wired and monitored in firmware; however, aggressive MCU/modem deep-sleep duty cycling is not yet implemented in production firmware. The controller currently remains active to prioritize immediate command responsiveness and continuous polling, with full low-power sleep scheduling planned for the next firmware revision.
@@ -141,7 +141,7 @@ To maintain full technical transparency regarding the current prototype revision
 * **Local Wi-Fi & Bluetooth SPP Maturity:** While the hardware interfaces (`ESP-12F` daughterboard and `SIM808` Bluetooth SPP) and core pairing/transport routines are wired and functional at a prototype level, direct local Wi-Fi and Bluetooth communication channels are currently in an **experimental/partial implementation stage** and require further stabilization before production deployment (primary production telemetry relies on the `SIM808` GPRS HTTP/JSON and SMS channels).
 
 
-📂 Repository Structure
+## 📂 Repository Structure
 
 ``` 
 ├── docs/
